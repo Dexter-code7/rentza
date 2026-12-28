@@ -1,0 +1,37 @@
+# RENTZA Project Memory & Notes
+
+## Project Overview
+Integrated ERP + CRM + Marketplace + Residential Living Spaces & Rent Cashback Platform.
+
+## Key Modules & Full DB Connected Architecture
+1. **User Management**:
+   - Roles: Visitor, Customer (Tenant/Event Manager), Employee, Account Manager, Admin, Super Admin, Vendor.
+   - Connected to MySQL `Users` table with bcrypt authentication and auto-recovery.
+2. **Real Estate Living Spaces & Rent Cashback Portal**:
+   - Prime hubs: Mumbai (Worli, Bandra, Powai, Andheri) & Pune (Koregaon Park, Viman Nagar, Baner, Hinjawadi).
+   - MySQL `Properties` table (CRUD API: `/api/properties`).
+   - MySQL `PropertyVisits` table (In-person & video tour bookings: `/api/properties/visits`).
+   - MySQL `PropertyLeases` table (Lease registration & direct cashback verification: `/api/properties/leases`).
+3. **Event & Wedding Rental Inventory (Catalog)**:
+   - MySQL `Products` table (CRUD API: `/api/products`).
+   - Live stock tracking, reserved quantities, pricing, deposits, and delivery fees.
+   - Admin can add, edit stock, or delete rental items directly in MySQL.
+4. **CRM & Lead Quotations**:
+   - MySQL `Quotations` table (CRUD API: `/api/quotations`).
+   - Quotation approval automatically converts into live confirmed Order in MySQL `Orders` table.
+5. **Orders & Fulfillment Management**:
+   - MySQL `Orders` table (CRUD API: `/api/orders`).
+   - Real-time status management (In Progress, Completed, Cancelled, Pending) and payment tracking (Paid, Partial, Refunded).
+6. **Cashback & Wallet System**:
+   - MySQL `WalletTransactions` table & `User.walletBalance`.
+   - Approving lease cashback credits tenant Rentza wallet and records audit transaction.
+7. **Real-time Metrics & Analytics**:
+   - Live dashboard metrics endpoint: `/api/stats/dashboard`.
+   - Customer analytics endpoint: `/api/stats/user/:userId`.
+8. **One-Click Startup Automation**:
+   - `start-all.bat`: Automatically checks MySQL, launches backend, launches frontend, and opens browser at `http://localhost:5173`.
+
+## Verified Credentials
+- Admin: `admin` or `admin@rentza.com` / `1234`
+- Customer: `user` or `user@rentza.com` / `1234`
+- Vendor: `vendor2` or `vendor2@gmail.com` / `1234`

@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "dexter",
+    "email": "ashishtoppo886@gmail.com",
+    "password": "$2b$10$1bM.nV5UapGvpPJg8Up8HOfgvGNafUYzJ45i1/dTYJ2VzG8W22qzW",
+    "role": "Visitor",
+    "phone": "08117041164",
+    "status": "Active",
+    "cashbackEnabled": false,
+    "createdAt": "2026-06-14T13:50:41.000Z",
+    "updatedAt": "2026-06-14T13:50:41.000Z"
+  },
+  {
+    "id": 4,
+    "name": "Admin",
+    "email": "admin@rentza.com",
+    "password": "$2b$10$y2MTEz/JyVkWeoIvDjJYvOUPqq8C3V5HBm.lkrXc1bKSFje80oVEC",
+    "role": "Admin",
+    "phone": null,
+    "status": "Active",
+    "cashbackEnabled": false,
+    "createdAt": "2026-06-28T10:21:13.000Z",
+    "updatedAt": "2026-06-28T10:21:13.000Z"
+  },
+  {
+    "id": 5,
+    "name": "User",
+    "email": "user@rentza.com",
+    "password": "$2b$10$x6GiMJ73p8i1yvs7alINu.206FWnGvRguNk8NNmVs3z.sAKSuTlyS",
+    "role": "Customer",
+    "phone": null,
+    "status": "Active",
+    "cashbackEnabled": false,
+    "createdAt": "2026-06-28T10:21:13.000Z",
+    "updatedAt": "2026-06-28T10:21:13.000Z"
+  }
+]

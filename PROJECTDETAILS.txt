@@ -1,0 +1,817 @@
+# Wedding & Event Rental Platform – Complete Project Specification (ERP + CRM + Marketplace + Cashback System)
+
+## 1. Project Overview
+
+This platform is a complete Wedding & Event Rental Management System that combines:
+
+* Event Rental Marketplace
+* CRM (Customer Relationship Management)
+* Quotation Management
+* Order Management
+* Employee Management
+* Account Manager Management
+* Wallet & Cashback System
+* Agreement Management
+* Invoice & Billing System
+* Analytics & Reporting
+
+The platform allows Event Managers to browse rental products, request quotations, place orders, earn cashback, communicate with employees, and manage their events.
+
+Administrators can control everything from a central dashboard.
+
+---
+
+# 2. User Roles
+
+## Visitor
+
+Can:
+
+* Browse products
+* Browse categories
+* Search products
+* View product details
+* View company information
+
+Cannot:
+
+* Request quotation
+* Place order
+* Access pricing (optional)
+* Access dashboard
+
+Registration required before requesting quotations.
+
+---
+
+## Event Manager (Customer)
+
+Can:
+
+* Register/Login
+* Create events
+* Browse inventory
+* Request quotations
+* Place orders
+* Sign agreements
+* Track order status
+* Use cashback wallet
+* Communicate with assigned employee
+* View invoices
+* View payment history
+* Manage profile
+
+---
+
+## Employee
+
+Can:
+
+* View assigned leads
+* Contact customers
+* Create quotations
+* Follow up customers
+* Update lead status
+* Upload documents
+* Add notes
+* Complete tasks
+* Update order progress
+
+Cannot:
+
+* Access system settings
+* Change cashback rules
+* Access other employees' assignments
+
+---
+
+## Account Manager
+
+Can:
+
+* Manage assigned customers
+* Monitor employees
+* Review quotations
+* Approve quotations
+* View customer orders
+* View wallet activities
+* View customer agreements
+* Generate reports
+
+---
+
+## Admin
+
+Has full access.
+
+Can:
+
+* Manage users
+* Manage products
+* Manage categories
+* Manage cashback
+* Manage wallets
+* Manage employees
+* Manage account managers
+* Manage quotations
+* Manage orders
+* Manage invoices
+* Manage agreements
+* View analytics
+* Change permissions
+* Assign customers
+* Override any system rule
+
+---
+
+# 3. Category Management
+
+Unlimited category nesting.
+
+Example:
+
+Wedding
+├── Decoration
+│ ├── Floral Decoration
+│ ├── Stage Decoration
+│ └── Entrance Decoration
+│
+├── Furniture
+│ ├── Chairs
+│ ├── Tables
+│ └── Sofas
+│
+├── Lighting
+│ ├── LED Lights
+│ ├── Spot Lights
+│ └── Moving Heads
+│
+└── Sound
+├── Speakers
+├── Microphones
+└── DJ Setup
+
+Admin can:
+
+* Create categories
+* Create subcategories
+* Move categories
+* Disable categories
+* Add category images
+* Add SEO details
+
+---
+
+# 4. Product Management
+
+Each rental item contains:
+
+### Basic Information
+
+* Product Name
+* SKU
+* Description
+* Images
+* Videos
+
+### Inventory
+
+* Quantity Available
+* Reserved Quantity
+* Damaged Quantity
+
+### Pricing
+
+* Rental Price
+* Security Deposit
+* Delivery Charges
+* GST
+
+### Categorization
+
+* Parent Category
+* Child Category
+
+### Availability
+
+* Calendar Availability
+* Blackout Dates
+
+### Status
+
+* Active
+* Inactive
+* Out of Stock
+
+---
+
+# 5. Event Management
+
+Managers can create events.
+
+Example:
+
+Event Name:
+Ashish Wedding
+
+Type:
+Wedding
+
+Date:
+12 Dec 2027
+
+Location:
+Bhubaneswar
+
+Expected Guests:
+500
+
+Status:
+Planning
+
+All quotations and orders are attached to specific events.
+
+---
+
+# 6. Quotation Management System
+
+## Step 1
+
+Manager selects products.
+
+## Step 2
+
+Adds products to quotation cart.
+
+## Step 3
+
+Clicks Request Quotation.
+
+## Step 4
+
+Lead generated.
+
+## Step 5
+
+Assigned employee receives notification.
+
+## Step 6
+
+Employee contacts customer.
+
+## Step 7
+
+Quotation prepared.
+
+## Step 8
+
+Manager approves quotation.
+
+## Step 9
+
+Order generated automatically.
+
+---
+
+# 7. Lead Management
+
+Lead Statuses:
+
+* New
+* Assigned
+* Contacted
+* Follow Up
+* Quotation Drafted
+* Quotation Sent
+* Negotiation
+* Approved
+* Rejected
+* Converted
+* Completed
+* Cancelled
+
+Every action is logged.
+
+---
+
+# 8. Automatic Assignment System
+
+New managers are automatically assigned.
+
+Example:
+
+Account Managers:
+
+* Rahul
+* Priya
+* Arjun
+
+Assignment:
+
+Manager 1 → Rahul
+
+Manager 2 → Priya
+
+Manager 3 → Arjun
+
+Manager 4 → Rahul
+
+Manager 5 → Priya
+
+Round Robin assignment continues automatically.
+
+---
+
+# 9. Admin Reassignment
+
+Admin can manually change assignment.
+
+Example:
+
+Current:
+Rahul
+
+New:
+Priya
+
+Reason:
+VIP Customer
+
+Save
+
+System updates immediately.
+
+---
+
+# 10. Employee Task Management
+
+Tasks:
+
+* Call Customer
+* Site Visit
+* Prepare Quotation
+* Vendor Coordination
+* Payment Follow-up
+* Delivery Follow-up
+
+Statuses:
+
+* Pending
+* In Progress
+* Completed
+* Cancelled
+
+---
+
+# 11. Communication System
+
+Customer ↔ Employee
+
+Employee ↔ Account Manager
+
+Account Manager ↔ Admin
+
+Features:
+
+* Internal Notes
+* Chat
+* Attachments
+* Notifications
+
+---
+
+# 12. Agreement & Contract Module
+
+Some Event Managers become Cashback Partners.
+
+Admin can:
+
+* Upload Agreement
+* Generate Agreement
+* Request Signature
+* Approve Partnership
+
+Agreement statuses:
+
+* Draft
+* Sent
+* Signed
+* Approved
+* Expired
+
+---
+
+# 13. Cashback Eligibility Program
+
+Only approved managers are eligible.
+
+Admin controls:
+
+* Cashback Enabled
+* Cashback Percentage
+* Waiting Period
+* Expiry Duration
+* Usage Rules
+
+Example:
+
+Cashback Enabled:
+Yes
+
+Rate:
+50%
+
+Waiting:
+7 Days
+
+Expiry:
+1 Year
+
+---
+
+# 14. Cashback Wallet System
+
+Each eligible manager receives a wallet.
+
+Wallet Sections:
+
+* Available Cashback
+* Pending Cashback
+* Locked Cashback
+* Expired Cashback
+* Promotional Credits
+* Wallet History
+
+---
+
+# 15. Cashback Workflow
+
+Example:
+
+Order Value:
+₹10,000
+
+Cashback:
+50%
+
+Earned Cashback:
+₹5,000
+
+Status:
+Pending
+
+---
+
+Order Completed
+
+Status:
+Locked
+
+Waiting Period:
+7 Days
+
+---
+
+After 7 Days
+
+Status:
+Available
+
+Wallet Balance:
+₹5,000
+
+---
+
+# 16. Cashback Expiry
+
+Admin controls expiry.
+
+Examples:
+
+Manager A:
+1 Year
+
+Manager B:
+6 Months
+
+Manager C:
+No Expiry
+
+System automatically expires unused cashback.
+
+---
+
+# 17. Cashback Usage Rules
+
+Admin can control:
+
+* Maximum wallet usage %
+* Eligible categories
+* Minimum order value
+* Maximum cashback redemption
+
+Example:
+
+Order:
+₹20,000
+
+Wallet:
+₹10,000
+
+Maximum Usage:
+40%
+
+Allowed:
+₹8,000
+
+Payable:
+₹12,000
+
+---
+
+# 18. Manual Wallet Credits
+
+Admin can manually add balance.
+
+Examples:
+
+* Promotional Credit
+* Referral Reward
+* Compensation
+* Special Discount
+
+Example:
+
+Credit:
+₹100
+
+Wallet updated instantly.
+
+---
+
+# 19. Wallet Transaction History
+
+Stores:
+
+Date | Type | Amount | Status
+
+Examples:
+
+* Cashback Earned
+* Cashback Released
+* Cashback Used
+* Cashback Expired
+* Admin Credit
+* Admin Deduction
+
+Full audit trail maintained.
+
+---
+
+# 20. Order Management
+
+Order Status:
+
+* Draft
+* Confirmed
+* Payment Pending
+* Scheduled
+* In Preparation
+* Out For Delivery
+* Delivered
+* Setup Complete
+* Event Running
+* Pickup Scheduled
+* Completed
+* Cancelled
+
+---
+
+# 21. Inventory Reservation
+
+When order confirmed:
+
+Inventory reserved automatically.
+
+System tracks:
+
+* Available Stock
+* Reserved Stock
+* Delivered Stock
+* Returned Stock
+
+---
+
+# 22. Invoice Management
+
+Auto-generated invoices.
+
+Contains:
+
+* Customer Information
+* Event Information
+* Products
+* GST
+* Discounts
+* Cashback Used
+* Total Amount
+
+Formats:
+
+* PDF
+* Email
+* Download
+
+---
+
+# 23. Payment Management
+
+Methods:
+
+* UPI
+* Credit Card
+* Debit Card
+* Net Banking
+* Bank Transfer
+* Cash
+
+Track:
+
+* Pending
+* Partial
+* Paid
+* Refunded
+
+---
+
+# 24. Admin Dashboard
+
+Shows:
+
+### Business Metrics
+
+* Revenue
+* Orders
+* Quotations
+* Customers
+* Employees
+
+### Cashback Metrics
+
+* Total Cashback Issued
+* Pending Cashback
+* Expired Cashback
+
+### Inventory Metrics
+
+* Available Inventory
+* Reserved Inventory
+
+### Lead Metrics
+
+* New Leads
+* Active Leads
+* Conversion Rate
+
+---
+
+# 25. Account Manager Dashboard
+
+Shows:
+
+* Assigned Customers
+* Active Quotations
+* Orders
+* Employee Performance
+* Cashback Partner Customers
+* Revenue Generated
+
+---
+
+# 26. Employee Dashboard
+
+Shows:
+
+* Assigned Leads
+* Tasks
+* Calls
+* Quotations
+* Daily Activities
+
+---
+
+# 27. Customer Dashboard
+
+Shows:
+
+* Events
+* Quotations
+* Orders
+* Wallet
+* Cashback
+* Agreements
+* Invoices
+* Support Tickets
+
+---
+
+# 28. Notifications System
+
+Notifications for:
+
+* New Lead
+* Quotation Created
+* Quotation Approved
+* Order Created
+* Payment Received
+* Cashback Released
+* Cashback Expiring
+* Agreement Approved
+
+Channels:
+
+* Email
+* SMS
+* WhatsApp
+* Push Notification
+
+---
+
+# 29. Reporting Module
+
+Reports:
+
+### Financial
+
+* Revenue Report
+* Profit Report
+* GST Report
+
+### Customer
+
+* Customer Growth
+* Repeat Customers
+
+### Employee
+
+* Tasks Completed
+* Lead Conversion
+
+### Product
+
+* Most Rented Products
+* Least Rented Products
+
+### Cashback
+
+* Cashback Issued
+* Cashback Redeemed
+* Cashback Expired
+
+---
+
+# 30. Audit Logs
+
+Track every action.
+
+Examples:
+
+* Product Created
+* Product Updated
+* Cashback Modified
+* Wallet Credit Added
+* Assignment Changed
+* Invoice Generated
+
+Admin can review complete history.
+
+---
+
+# 31. Super Admin Controls
+
+Can:
+
+* Impersonate Users
+* View All Accounts
+* View All Wallets
+* View All Orders
+* View All Invoices
+* Change Any Assignment
+* Add/Deduct Wallet Balance
+* Enable/Disable Cashback
+* Change Cashback Rules
+* Configure Entire Platform
+
+---
+
+# 32. Recommended Tech Stack
+
+Node js react js mysql
+
+# Final Product
+
+This is not just a rental website. It is a complete:
+
+**Wedding & Event Rental Marketplace + CRM + ERP + Quotation System + Employee Management System + Account Manager System + Wallet System + Cashback Loyalty Program + Agreement Management Platform + Analytics Dashboard**
+
+designed to handle thousands of products, customers, employees, account managers, quotations, orders, invoices, and cashback transactions from a single platform.
