@@ -4387,6 +4387,36 @@ html, body {
   }
 }
 
+/* ─── Mobile Auth (Login & Register) Optimization ─── */
+@media (max-width: 1024px) {
+  .auth-form-wrapper {
+    padding: 1.5rem 1.25rem 2.5rem;
+    justify-content: flex-start;
+  }
+
+  .auth-logo {
+    position: static;
+    align-self: flex-start;
+    margin-bottom: 1.75rem;
+    font-size: 1.5rem;
+  }
+
+  .auth-title {
+    font-size: 1.85rem;
+  }
+
+  .auth-subtitle {
+    margin-bottom: 1.75rem;
+    font-size: 0.95rem;
+  }
+
+  .auth-input {
+    padding: 0.95rem 2.75rem 0.95rem 1rem;
+    font-size: 16px; /* Prevents iOS auto-zoom on focus */
+  }
+}
+
+
 
 
 

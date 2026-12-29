@@ -966,11 +966,75 @@ select.admin-input {
   .admin-grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .admin-grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-page-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .admin-page-title {
+    font-size: 1.45rem;
+  }
+
+  .admin-panel {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  .admin-panel-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .admin-header-search {
+    max-width: 100%;
+  }
+
+  .admin-form-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .admin-modal-overlay {
+    padding: 0.75rem;
+  }
+
+  .admin-modal {
+    max-height: 92vh;
+    border-radius: 14px;
+  }
+
+  .admin-modal-header,
+  .admin-modal-body,
+  .admin-modal-footer {
+    padding: 1rem;
+  }
+
+  .admin-modal-footer {
+    flex-wrap: wrap;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 0.75rem 0.65rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 640px) {
   .admin-header {
     padding: 0 1rem !important;
+    height: 62px;
   }
 
   .admin-header-search {
@@ -987,6 +1051,12 @@ select.admin-input {
 
   .admin-grid-4 {
     grid-template-columns: 1fr;
+  }
+
+  .admin-input,
+  .admin-textarea,
+  select.admin-input {
+    font-size: 16px; /* Prevents iOS auto-zoom on focus */
   }
 }
 

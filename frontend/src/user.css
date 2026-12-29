@@ -1145,4 +1145,110 @@
   }
 }
 
+/* ─── Comprehensive User & Vendor Mobile Optimization ─── */
+.sidebar-nav {
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .user-header {
+    padding: 0 1rem;
+    height: 64px;
+  }
+
+  .user-content-area {
+    padding: 1rem;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .user-profile-badge .user-name {
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.85rem;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 1.5rem;
+  }
+
+  .dashboard-stats-grid,
+  .visits-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .stat-card,
+  .visit-metric-card {
+    padding: 1rem;
+  }
+
+  .stat-value,
+  .visit-metric-value {
+    font-size: 1.35rem;
+  }
+
+  .section-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .activity-item {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .activity-time {
+    margin-left: 0;
+  }
+
+  .visits-hero-banner {
+    padding: 1.25rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .visits-hero-title {
+    font-size: 1.4rem;
+  }
+
+  .visits-filter-bar {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .visits-tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .user-modal-overlay {
+    padding: 0.75rem;
+  }
+
+  .user-modal {
+    max-height: 92vh;
+    border-radius: 16px;
+  }
+
+  .settings-container {
+    padding: 1.25rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-stats-grid,
+  .visits-metrics-grid,
+  .quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 
