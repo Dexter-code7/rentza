@@ -42,6 +42,7 @@ export default function PropertyDetails() {
   const [tourType, setTourType] = useState('In-Person Physical Visit with Rentza Specialist');
   const [selectedPlan, setSelectedPlan] = useState('standard'); // 'standard', 'rentToBuy', 'bulkBuying'
   const [showLegalModal, setShowLegalModal] = useState(false);
+  const [shareToast, setShareToast] = useState('');
 
   // Bulk Buying state
   const [bulkUnits, setBulkUnits] = useState(1);
@@ -143,6 +144,29 @@ export default function PropertyDetails() {
   const rtbMonthlyEquity = Math.round(monthlyRent * (rtbEquityRate / 100));
   const rtbYearlyEquity = rtbMonthlyEquity * 12;
   const rtbBuyoutValuation = rtbConfig?.registeredBuyoutPrice || (monthlyRent * 180);
+
+  const handleShareProperty = async () => {
+    const shareUrl = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: `${currentProperty.title} | RENTZA`,
+          text: `Check out ${currentProperty.title} in ${currentProperty.location} on RENTZA`,
+          url: shareUrl,
+        });
+        return;
+      }
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareToast('Property link copied to clipboard!');
+      setTimeout(() => setShareToast(''), 3000);
+    } catch (err) {
+      console.warn('Clipboard copy failed:', err);
+    }
+  };
 
   const handleBookVisit = async (e) => {
     e.preventDefault();
@@ -293,11 +317,16 @@ export default function PropertyDetails() {
             <button className="icon-action-btn" title="Save to Wishlist">
               <Heart size={20} />
             </button>
-            <button className="icon-action-btn" title="Share Property">
+            <button type="button" onClick={handleShareProperty} className="icon-action-btn" title="Share Property">
               <Share2 size={20} />
             </button>
           </div>
         </div>
+        {shareToast && (
+          <div style={{ marginBottom: '1rem', padding: '0.65rem 1rem', borderRadius: '10px', background: 'rgba(16, 185, 129, 0.14)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#10b981', fontSize: '0.88rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+            <CheckCircle2 size={16} /> {shareToast}
+          </div>
+        )}
 
         {/* Two Column Layout */}
         <div className="prop-detail-layout">

@@ -75,6 +75,30 @@ const ProductDetails = () => {
     }
   }, [id]);
 
+  const handleShare = async () => {
+    const shareUrl = window.location.href;
+    const shareData = {
+      title: `${product.name} | RENTZA`,
+      text: `Check out ${product.name} (₹${product.price.toLocaleString('en-IN')}/day) on RENTZA`,
+      url: shareUrl,
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setQuoteSuccessMsg('Product link copied to clipboard!');
+      setTimeout(() => setQuoteSuccessMsg(''), 3000);
+    } catch (err) {
+      console.warn('Clipboard copy failed:', err);
+    }
+  };
+
   const handleAddToCartAndCheckout = () => {
     addToCart(product, qty, startDate, endDate, rentalDays);
     navigate('/checkout');
@@ -298,7 +322,7 @@ const ProductDetails = () => {
                 <h1 className="product-title">{product.name}</h1>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span className="product-sku">SKU: {product.sku} • Stock: {product.stock || 15} available</span>
-                  <button style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.9rem', fontWeight: '600' }}>
+                  <button type="button" onClick={handleShare} style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.9rem', fontWeight: '600' }}>
                     <Share2 size={16} /> Share
                   </button>
                 </div>
