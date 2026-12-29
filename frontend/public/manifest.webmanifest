@@ -1,0 +1,35 @@
+{
+  "name": "RENTZA — Events, Luxury Living & Bulk Buying",
+  "short_name": "RENTZA",
+  "description": "Luxury Event Rentals, Verified Residences, Rent-to-Buy Equity & Bulk Buying Syndicates.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c0a09",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Properties",
+      "url": "/properties",
+      "description": "Browse verified homes & Rent-to-Buy"
+    },
+    {
+      "name": "Event Rentals",
+      "url": "/shop",
+      "description": "Browse wedding & corporate rentals"
+    },
+    {
+      "name": "My Portal",
+      "url": "/dashboard",
+      "description": "Track visits, orders & wallet"
+    }
+  ]
+}

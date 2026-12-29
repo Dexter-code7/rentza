@@ -916,4 +916,79 @@ select.admin-input {
   margin-top: 1rem;
 }
 
+/* ─── Admin Mobile Drawer & Responsive Optimization ─── */
+.admin-mobile-menu-btn,
+.admin-sidebar-close-btn {
+  display: none;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  color: var(--admin-text);
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.admin-mobile-overlay {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .admin-mobile-menu-btn,
+  .admin-sidebar-close-btn {
+    display: inline-flex;
+  }
+
+  .admin-mobile-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 45;
+  }
+
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .admin-main {
+    margin-left: 0 !important;
+    width: 100%;
+  }
+
+  .admin-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-header {
+    padding: 0 1rem !important;
+  }
+
+  .admin-header-search {
+    display: none !important;
+  }
+
+  .admin-user-meta {
+    display: none !important;
+  }
+
+  .admin-content {
+    padding: 1rem !important;
+  }
+
+  .admin-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 

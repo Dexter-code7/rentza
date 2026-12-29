@@ -4167,5 +4167,126 @@ section {
   }
 }
 
+/* ─── Mobile Web App & PWA Optimizations ─── */
+html, body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.route-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(5, 150, 105, 0.2);
+  border-top-color: var(--primary, #059669);
+  border-radius: 50%;
+  animation: routeSpin 0.75s linear infinite;
+}
+
+@keyframes routeSpin {
+  to { transform: rotate(360deg); }
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom));
+  }
+
+  .navbar {
+    padding: 0.75rem 1rem !important;
+  }
+
+  .portal-switcher-pill {
+    display: none !important;
+  }
+
+  .nav-links {
+    gap: 0.65rem !important;
+  }
+
+  .nav-links > a:not(.btn) {
+    display: none !important;
+  }
+
+  .prop-detail-layout,
+  .product-layout {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  .prop-booking-box {
+    position: static !important;
+  }
+
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    background: var(--glass-bg, rgba(15, 23, 42, 0.92));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+    padding: 0.45rem 0.25rem calc(0.45rem + env(safe-area-inset-bottom));
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.22);
+  }
+
+  .mobile-bottom-tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    text-decoration: none;
+    color: var(--text-muted, #94a3b8);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.25rem 0;
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+
+  .mobile-bottom-tab.active {
+    color: var(--primary, #10b981);
+  }
+
+  .mobile-bottom-tab:active {
+    transform: scale(0.94);
+  }
+
+  .mobile-bottom-icon-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-bottom-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+}
+
+
 
 

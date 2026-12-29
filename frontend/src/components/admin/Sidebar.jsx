@@ -1,18 +1,19 @@
 import { NavLink } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  Users, 
-  ShoppingCart, 
-  Package, 
+import {
+  LayoutDashboard,
+  Users,
+  ShoppingCart,
+  Package,
   Settings,
   Wallet,
   FileText,
   Gavel,
   Building2,
-  Layers
+  Layers,
+  X
 } from 'lucide-react';
 
-const Sidebar = () => {
+const Sidebar = ({ isOpen, onClose }) => {
   const navItems = [
     { name: 'Dashboard', path: '/admin', icon: <LayoutDashboard size={20} /> },
     { name: 'Bulk Buying', path: '/admin/bulk-buying', icon: <Layers size={20} /> },
@@ -27,16 +28,25 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="admin-sidebar">
-      <div className="admin-sidebar-header">
+    <aside className={`admin-sidebar ${isOpen ? 'open' : ''}`}>
+      <div className="admin-sidebar-header" style={{ justifyContent: 'space-between' }}>
         <a href="/admin" className="admin-logo">RENTZA Admin</a>
+        <button
+          type="button"
+          className="admin-sidebar-close-btn"
+          onClick={onClose}
+          aria-label="Close Sidebar"
+        >
+          <X size={20} />
+        </button>
       </div>
       <nav className="admin-nav">
         {navItems.map((item) => (
-          <NavLink 
+          <NavLink
             key={item.name}
             to={item.path}
             end={item.path === '/admin'}
+            onClick={onClose}
             className={({ isActive }) => `admin-nav-item ${isActive ? 'active' : ''}`}
           >
             {item.icon}
