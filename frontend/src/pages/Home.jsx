@@ -65,10 +65,22 @@ function useScrollReveal() {
       { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
     );
 
-    const elements = ref.current?.querySelectorAll('.reveal');
-    elements?.forEach((el) => observer.observe(el));
+    const observeAll = () => {
+      const elements = ref.current?.querySelectorAll('.reveal:not(.visible)');
+      elements?.forEach((el) => observer.observe(el));
+    };
 
-    return () => observer.disconnect();
+    observeAll();
+
+    const mut = new MutationObserver(() => observeAll());
+    if (ref.current) {
+      mut.observe(ref.current, { childList: true, subtree: true });
+    }
+
+    return () => {
+      mut.disconnect();
+      observer.disconnect();
+    };
   }, []);
 
   return ref;
@@ -515,7 +527,7 @@ export default function Home() {
             <div style={{ marginTop: '2.5rem' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem' }}>
                 {EVENT_ITEMS.map((item) => (
-                  <div key={item.id} className="event-item-card reveal">
+                  <div key={item.id} className="event-item-card reveal visible">
                     <div className="event-item-image-wrap">
                       <img src={item.img} alt={item.name} loading="lazy" />
                       <span style={{ position: 'absolute', top: 12, left: 12, background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(6px)', color: '#fff', fontSize: '0.75rem', fontWeight: '700', padding: '3px 8px', borderRadius: '6px' }}>
@@ -564,7 +576,7 @@ export default function Home() {
                 {properties.slice(0, 4).map((prop) => {
                   const isMumb = prop.city?.toLowerCase() === 'mumbai';
                   return (
-                    <div key={prop.id} className="property-card reveal">
+                    <div key={prop.id} className="property-card reveal visible">
                       <div className="property-card-image-wrap">
                         <img src={prop.images?.[0]} alt={prop.title} loading="lazy" />
                         
