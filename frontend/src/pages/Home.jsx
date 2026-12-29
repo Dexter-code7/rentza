@@ -525,7 +525,7 @@ export default function Home() {
           {/* View A: Event Rentals */}
           {activeShowcase === 'events' && (
             <div style={{ marginTop: '2.5rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
                 {EVENT_ITEMS.map((item) => (
                   <div key={item.id} className="event-item-card reveal visible">
                     <div className="event-item-image-wrap">
@@ -662,7 +662,7 @@ export default function Home() {
       {/* ── The RENTZA Advantage: Comparison Matrix & Cashback Wallet ── */}
       <section style={{ padding: '5.5rem 0' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.9fr', gap: '3.5rem', alignItems: 'center' }}>
+          <div className="advantage-split-grid">
             
             {/* Comparison Matrix Table */}
             <div className="reveal">

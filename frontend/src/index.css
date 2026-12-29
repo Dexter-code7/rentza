@@ -4148,6 +4148,20 @@ section {
 }
 
 /* ─── Comparison Matrix Table (Rentza vs Traditional) ─── */
+.advantage-split-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+@media (max-width: 968px) {
+  .advantage-split-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
 .comparison-matrix-card {
   background: var(--bg-primary);
   border: 1px solid var(--border-color);
