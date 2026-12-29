@@ -218,8 +218,8 @@ const ProductDetails = () => {
             <div className="product-gallery">
               <div className="product-main-image">
                 <img src={images[activeImage] || images[0]} alt={product.name} />
-                <button onClick={handleSaveToWishlist} title="Save to Wishlist" style={{ position: 'absolute', top: '1.5rem', right: '1.5rem', background: 'white', border: 'none', borderRadius: '50%', width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}>
-                  <Heart size={20} color="var(--text-secondary)" />
+                <button onClick={handleSaveToWishlist} title="Save to Wishlist" style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'var(--bg-secondary)', color: 'var(--text-main)', border: '1px solid var(--border-color)', borderRadius: '50%', width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 10px 20px rgba(0,0,0,0.2)' }}>
+                  <Heart size={20} color="var(--text-main)" />
                 </button>
               </div>
               
@@ -330,10 +330,10 @@ const ProductDetails = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', padding: '0.75rem 1rem', borderRadius: '12px', background: 'var(--bg-main)', border: '1px solid var(--border-color)' }}>
-                  <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>Quantity</span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', padding: '0.75rem 1rem', borderRadius: '12px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', color: '#ffffff' }}>
+                  <span style={{ fontWeight: 600, fontSize: '0.9rem', color: '#ffffff' }}>Quantity</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <button type="button" onClick={() => setQty(Math.max(1, qty - 1))} style={{ width: 32, height: 32, borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-secondary)', color: 'var(--text-main)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <button type="button" onClick={() => setQty(Math.max(1, qty - 1))} style={{ width: 34, height: 34, borderRadius: '8px', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.08)', color: '#ffffff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <Minus size={14} />
                     </button>
                     <input
@@ -342,9 +342,9 @@ const ProductDetails = () => {
                       max={product.stock || 500}
                       value={qty}
                       onChange={(e) => setQty(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                      style={{ width: '56px', textAlign: 'center', padding: '0.35rem', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-secondary)', color: 'var(--text-main)', fontWeight: 700 }}
+                      style={{ width: '56px', textAlign: 'center', padding: '0.35rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(0,0,0,0.35)', color: '#ffffff', fontWeight: 700, fontSize: '16px' }}
                     />
-                    <button type="button" onClick={() => setQty(qty + 1)} style={{ width: 32, height: 32, borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-secondary)', color: 'var(--text-main)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <button type="button" onClick={() => setQty(qty + 1)} style={{ width: 34, height: 34, borderRadius: '8px', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.08)', color: '#ffffff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <Plus size={14} />
                     </button>
                   </div>
@@ -377,8 +377,8 @@ const ProductDetails = () => {
                     Book Now & Checkout <ShoppingCart size={20} />
                   </button>
                   <button
-                    className="btn btn-outline-dark"
-                    style={{ width: '100%', borderRadius: '100px', padding: '0.95rem', background: 'transparent', color: 'var(--text-primary)', borderColor: 'var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
+                    className="btn btn-outline-light"
+                    style={{ width: '100%', borderRadius: '100px', padding: '0.95rem', background: 'transparent', color: '#f8fafc', borderColor: 'rgba(255,255,255,0.28)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
                     onClick={handleAddToQuote}
                   >
                     {isAdded ? (

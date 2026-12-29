@@ -996,8 +996,10 @@ section {
 /* ─── Product Details Page ─── */
 /* ─── Premium Product Details Page ─── */
 .product-page {
-  padding: 8rem 0 2rem;
-  background-color: #fcfcfc;
+  padding: 6.5rem 0 3rem;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
 }
 
 .product-layout {
@@ -1344,7 +1346,8 @@ section {
 
 /* ─── Luxury Shop / Catalog Page ─── */
 .luxury-shop-page {
-  background-color: #ffffff;
+  background-color: var(--bg-main);
+  color: var(--text-main);
   min-height: 100vh;
   padding-bottom: 6rem;
 }
@@ -1747,7 +1750,7 @@ section {
 /* ─── How it Works Section ─── */
 .how-it-works {
   padding: 6rem 0;
-  background: #f8fafc;
+  background: var(--bg-alt);
 }
 
 .steps-grid {
@@ -1851,7 +1854,8 @@ section {
 
 .testimonial-card {
   padding: 2.5rem;
-  background: #f8fafc;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 20px;
   position: relative;
 }
@@ -4274,6 +4278,88 @@ html, body {
   .luxury-product-grid {
     grid-template-columns: 1fr !important;
     gap: 1.5rem !important;
+  }
+
+  /* Mobile-friendly Rental Product Details Page */
+  .product-page {
+    padding: 5.25rem 0 2.5rem !important;
+  }
+
+  .product-layout {
+    gap: 1.75rem !important;
+  }
+
+  .product-main-image {
+    height: 300px !important;
+    border-radius: 20px !important;
+  }
+
+  .product-thumbnail {
+    width: 72px !important;
+    height: 72px !important;
+    border-radius: 12px !important;
+  }
+
+  .product-info-container {
+    position: static !important;
+    gap: 1.5rem !important;
+  }
+
+  .product-header {
+    padding-bottom: 1.25rem !important;
+  }
+
+  .product-title {
+    font-size: clamp(1.65rem, 6vw, 2.15rem) !important;
+  }
+
+  .product-pricing-box {
+    padding: 1.35rem !important;
+    border-radius: 20px !important;
+  }
+
+  .price-main {
+    font-size: 2.1rem !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .product-date-picker {
+    flex-direction: column !important;
+    border-radius: 16px !important;
+    align-items: stretch !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .date-input-group:first-child::after {
+    display: none !important;
+  }
+
+  .date-input-group:first-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .product-tabs {
+    padding: 1.25rem !important;
+    border-radius: 18px !important;
+  }
+
+  .tab-headers {
+    margin-bottom: 1.25rem !important;
+  }
+
+  .tab-btn {
+    font-size: 0.84rem !important;
+    padding: 0.65rem 0.35rem !important;
+  }
+
+  .luxury-shop-hero {
+    height: 42vh !important;
+    min-height: 280px !important;
+  }
+
+  .luxury-product-container {
+    margin: 2rem auto !important;
+    padding: 0 1rem !important;
   }
 
   .app-container {
