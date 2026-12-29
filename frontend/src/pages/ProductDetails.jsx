@@ -138,7 +138,6 @@ const ProductDetails = () => {
   };
 
   const handleAddToQuote = async () => {
-    setIsAdded(true);
     const userStr = localStorage.getItem('user');
     let userObj = null;
     if (userStr) {
@@ -147,6 +146,13 @@ const ProductDetails = () => {
         userObj = parsed.user || parsed;
       } catch (e) {}
     }
+
+    if (!userObj?.id) {
+      navigate(`/login?redirect=/product/${product.id}`);
+      return;
+    }
+
+    setIsAdded(true);
 
     try {
       const res = await fetch(`${API_BASE_URL}/api/quotations`, {
