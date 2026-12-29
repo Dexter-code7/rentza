@@ -57,10 +57,10 @@ const VendorDashboard = () => {
   };
 
   return (
-    <div>
-      <div className="user-page-header">
-        <h1 className="user-page-title">Vendor Dashboard Overview</h1>
-        <p className="user-page-subtitle">Track your bidding performance, active contracts, and new opportunities.</p>
+    <div className="dashboard-page">
+      <div className="dashboard-welcome">
+        <h1>Vendor Dashboard Overview</h1>
+        <p>Track your bidding performance, active contracts, and new opportunities.</p>
       </div>
 
       {/* Stats Cards */}
@@ -119,20 +119,20 @@ const VendorDashboard = () => {
             </div>
           ) : (
             openRequests.slice(0, 3).map(req => (
-              <div key={req.id} style={{ position: 'relative', background: 'var(--bg-secondary)', padding: '1.5rem', borderRadius: '16px', border: '1px solid var(--border-color)', boxShadow: '0 4px 6px rgba(0,0,0,0.02)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <div>
-                    <h3 style={{ fontSize: '1.15rem', marginBottom: '0.5rem', color: 'var(--primary-dark)', fontWeight: '700' }}>{req.title}</h3>
-                    <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.25rem', lineHeight: 1.5, maxWidth: '80%' }}>{req.description}</p>
-                    <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.85rem', color: 'var(--text-main)' }}>
+              <div key={req.id} style={{ position: 'relative', background: 'var(--bg-secondary)', padding: '1.25rem', borderRadius: '16px', border: '1px solid var(--border-color)', boxShadow: '0 4px 6px rgba(0,0,0,0.02)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
+                  <div style={{ flex: '1 1 240px', minWidth: 0 }}>
+                    <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: 'var(--primary-light, var(--primary))', fontWeight: '700' }}>{req.title}</h3>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1rem', lineHeight: 1.5 }}>{req.description}</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem 1.25rem', fontSize: '0.85rem', color: 'var(--text-main)' }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>📍 <b>Location:</b> {req.location}</span>
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>💰 <b>Max Cost:</b> ₹{req.maxCost}</span>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>💰 <b>Max Cost:</b> ₹{Number(req.maxCost || 0).toLocaleString('en-IN')}</span>
                     </div>
                   </div>
                   <button 
                     onClick={() => handleOpenBidModal(req)}
                     className="btn btn-primary" 
-                    style={{ padding: '0.6rem 1.25rem', fontSize: '0.9rem' }}
+                    style={{ padding: '0.65rem 1.25rem', fontSize: '0.9rem', flexShrink: 0, whiteSpace: 'nowrap' }}
                   >
                     Submit Bid
                   </button>
