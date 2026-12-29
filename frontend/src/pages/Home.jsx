@@ -365,11 +365,6 @@ export default function Home() {
             )}
           </div>
         </div>
-
-        <div className="hero-scroll-indicator">
-          <div className="scroll-mouse" />
-          <span className="scroll-text">Scroll to explore</span>
-        </div>
       </section>
 
       {/* ── Fast-Track Category Rail (6 Core Services) ── */}
