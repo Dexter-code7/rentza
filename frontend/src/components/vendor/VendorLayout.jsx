@@ -6,18 +6,24 @@ import '../../user.css'; // Reuse user styles for simplicity
 
 const VendorLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => {
+    try {
+      const storedUser = localStorage.getItem('user');
+      if (storedUser) {
+        const parsed = JSON.parse(storedUser);
+        return parsed.user || parsed;
+      }
+    } catch (e) {}
+    return null;
+  });
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser).user || JSON.parse(storedUser));
-    } else {
+    if (!user) {
       navigate('/login');
     }
-  }, [navigate]);
+  }, [user, navigate]);
 
   const handleLogout = () => {
     localStorage.removeItem('token');

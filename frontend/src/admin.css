@@ -961,6 +961,8 @@ select.admin-input {
   .admin-main {
     margin-left: 0 !important;
     width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
   }
 
   .admin-grid-4 {

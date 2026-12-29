@@ -107,7 +107,7 @@ const VendorDashboard = () => {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem' }}>
+      <div className="dashboard-content-grid">
         
         {/* Available Requests */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>

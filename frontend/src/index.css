@@ -2900,7 +2900,7 @@ section {
 /* Properties Grid & Luxury Card */
 .properties-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 2.25rem;
 }
 
@@ -4205,6 +4205,77 @@ html, body {
 }
 
 @media (max-width: 768px) {
+  .properties-hero {
+    padding: 5.5rem 1rem 2.5rem !important;
+  }
+
+  .properties-title {
+    font-size: clamp(1.75rem, 6.5vw, 2.25rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  .properties-search-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 1rem !important;
+    border-radius: 18px !important;
+    gap: 0.75rem !important;
+  }
+
+  .search-divider {
+    display: none !important;
+  }
+
+  .prop-search-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .properties-cat-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.85rem !important;
+  }
+
+  .cat-scroll {
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    padding-bottom: 0.25rem;
+  }
+
+  .cat-pill {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .cashback-callout-banner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 1.25rem !important;
+    gap: 1rem !important;
+  }
+
+  .cashback-callout-left {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.85rem !important;
+  }
+
+  .cashback-callout-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .properties-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
+
+  .luxury-product-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
   .app-container {
     padding-bottom: calc(70px + env(safe-area-inset-bottom));
   }

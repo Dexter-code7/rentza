@@ -266,7 +266,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* ── Visual Charts & Market Penetration (2 Columns) ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1.7fr 1.1fr', gap: '1.5rem', marginBottom: '1.75rem' }}>
+      <div className="admin-grid-layout" style={{ marginBottom: '1.75rem' }}>
         
         {/* Left: Revenue & GMV Trajectory Chart */}
         <div className="admin-panel" style={{ margin: 0 }}>

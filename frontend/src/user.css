@@ -121,6 +121,9 @@
 
 .user-main {
   flex: 1;
+  min-width: 0;
+  width: 100%;
+  overflow-x: hidden;
   margin-left: 280px;
   display: flex;
   flex-direction: column;
