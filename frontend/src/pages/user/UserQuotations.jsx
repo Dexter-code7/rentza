@@ -171,10 +171,10 @@ export default function UserQuotations() {
           </div>
         </div>
       ) : (
-        <div style={{ textAlign: 'center', padding: '4rem 2rem', background: 'white', borderRadius: '16px', border: '1px solid #f1f5f9' }}>
-          <FileText size={48} color="#cbd5e1" style={{ margin: '0 auto 1rem' }} />
-          <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#0f172a' }}>No quotations yet</h3>
-          <p style={{ color: '#64748b', marginBottom: '1.5rem' }}>Browse items in the catalog and click "Request Quotation" to receive custom pricing.</p>
+        <div style={{ textAlign: 'center', padding: '4rem 2rem', background: 'var(--bg-secondary)', borderRadius: '16px', border: '1px solid var(--border-color)' }}>
+          <FileText size={48} color="var(--text-muted)" style={{ margin: '0 auto 1rem', opacity: 0.5 }} />
+          <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--text-main)' }}>No quotations yet</h3>
+          <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem' }}>Browse items in the catalog and click "Request Quotation" to receive custom pricing.</p>
           <Link to="/shop" className="btn btn-primary">
             Explore Rental Catalog
           </Link>
@@ -218,47 +218,47 @@ export default function UserQuotations() {
 
             <div className="user-modal-body">
               {/* Event Scope */}
-              <div style={{ background: '#f8fafc', borderRadius: '12px', padding: '1rem', marginBottom: '1.25rem', border: '1px solid #e2e8f0' }}>
-                <div style={{ fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', color: '#64748b', marginBottom: '0.5rem' }}>
+              <div style={{ background: 'var(--bg-main)', borderRadius: '12px', padding: '1rem', marginBottom: '1.25rem', border: '1px solid var(--border-color)' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
                   Event Information
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.9rem' }}>
                   <div>
-                    <span style={{ color: '#64748b' }}>Event: </span>
+                    <span style={{ color: 'var(--text-muted)' }}>Event: </span>
                     <strong>{selectedQuote.eventTitle || 'Event Setup'}</strong>
                   </div>
                   <div>
-                    <span style={{ color: '#64748b' }}>Date: </span>
+                    <span style={{ color: 'var(--text-muted)' }}>Date: </span>
                     <strong>{selectedQuote.eventDate || 'Upcoming'}</strong>
                   </div>
                   <div>
-                    <span style={{ color: '#64748b' }}>Venue: </span>
+                    <span style={{ color: 'var(--text-muted)' }}>Venue: </span>
                     <strong>{selectedQuote.eventLocation || 'Worli Sea Face, Mumbai'}</strong>
                   </div>
                 </div>
               </div>
 
               {/* Items List */}
-              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '1rem', marginBottom: '1.25rem', border: '1px solid #e2e8f0' }}>
-                <div style={{ fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', color: '#64748b', marginBottom: '0.75rem' }}>
+              <div style={{ background: 'var(--bg-main)', borderRadius: '12px', padding: '1rem', marginBottom: '1.25rem', border: '1px solid var(--border-color)' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
                   Items Included in Quote
                 </div>
                 {Array.isArray(selectedQuote.items) && selectedQuote.items.length > 0 ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                     {selectedQuote.items.map((item, idx) => (
-                      <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.9rem', paddingBottom: '0.5rem', borderBottom: idx < selectedQuote.items.length - 1 ? '1px solid #f1f5f9' : 'none' }}>
+                      <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.9rem', paddingBottom: '0.5rem', borderBottom: idx < selectedQuote.items.length - 1 ? '1px solid var(--border-color)' : 'none' }}>
                         <span>
                           <strong style={{ color: '#2563eb', marginRight: '6px' }}>{item.qty || 1}x</strong>
                           {item.name || item.title || 'Event Product Item'}
                         </span>
-                        <span style={{ color: '#64748b' }}>
+                        <span style={{ color: 'var(--text-muted)' }}>
                           {item.price ? `₹${parseFloat(item.price).toLocaleString('en-IN')}` : 'Included in Quote'}
                         </span>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div style={{ color: '#64748b', fontSize: '0.85rem' }}>Standard package quote.</div>
+                  <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Standard package quote.</div>
                 )}
               </div>
 

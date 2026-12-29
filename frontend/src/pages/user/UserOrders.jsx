@@ -106,10 +106,10 @@ export default function UserOrders() {
           </div>
         </div>
       ) : (
-        <div style={{ textAlign: 'center', padding: '4rem 2rem', background: 'white', borderRadius: '16px', border: '1px solid #f1f5f9' }}>
-          <Package size={48} color="#cbd5e1" style={{ margin: '0 auto 1rem' }} />
-          <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#0f172a' }}>No active orders yet</h3>
-          <p style={{ color: '#64748b', marginBottom: '1.5rem' }}>Once you approve a quotation, your confirmed order will appear here.</p>
+        <div style={{ textAlign: 'center', padding: '4rem 2rem', background: 'var(--bg-secondary)', borderRadius: '16px', border: '1px solid var(--border-color)' }}>
+          <Package size={48} color="var(--text-muted)" style={{ margin: '0 auto 1rem', opacity: 0.5 }} />
+          <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--text-main)' }}>No active orders yet</h3>
+          <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem' }}>Once you approve a quotation, your confirmed order will appear here.</p>
           <Link to="/shop" className="btn btn-primary">
             Explore Rental Catalog
           </Link>
@@ -153,43 +153,43 @@ export default function UserOrders() {
 
             <div className="user-modal-body">
               {/* Event & Logistics */}
-              <div style={{ background: '#f8fafc', borderRadius: '12px', padding: '1rem', marginBottom: '1.25rem', border: '1px solid #e2e8f0' }}>
-                <div style={{ fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', color: '#64748b', marginBottom: '0.5rem' }}>
+              <div style={{ background: 'var(--bg-main)', borderRadius: '12px', padding: '1rem', marginBottom: '1.25rem', border: '1px solid var(--border-color)' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
                   Event Logistics
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.9rem' }}>
                   <div>
-                    <span style={{ color: '#64748b' }}>Scheduled Delivery: </span>
+                    <span style={{ color: 'var(--text-muted)' }}>Scheduled Delivery: </span>
                     <strong>{selectedOrder.eventDate || 'Scheduled Event'}</strong>
                   </div>
                   <div>
-                    <span style={{ color: '#64748b' }}>Delivery Venue: </span>
+                    <span style={{ color: 'var(--text-muted)' }}>Delivery Venue: </span>
                     <strong>{selectedOrder.deliveryAddress || 'Direct Venue Setup'}</strong>
                   </div>
                 </div>
               </div>
 
               {/* Items Card */}
-              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '1rem', marginBottom: '1.25rem', border: '1px solid #e2e8f0' }}>
-                <div style={{ fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', color: '#64748b', marginBottom: '0.75rem' }}>
+              <div style={{ background: 'var(--bg-main)', borderRadius: '12px', padding: '1rem', marginBottom: '1.25rem', border: '1px solid var(--border-color)' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
                   Equipment Included
                 </div>
                 {Array.isArray(selectedOrder.items) && selectedOrder.items.length > 0 ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                     {selectedOrder.items.map((item, idx) => (
-                      <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.9rem', paddingBottom: '0.5rem', borderBottom: idx < selectedOrder.items.length - 1 ? '1px solid #f1f5f9' : 'none' }}>
+                      <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.9rem', paddingBottom: '0.5rem', borderBottom: idx < selectedOrder.items.length - 1 ? '1px solid var(--border-color)' : 'none' }}>
                         <span>
                           <strong style={{ color: 'var(--primary)', marginRight: '6px' }}>{item.qty || 1}x</strong>
                           {item.name || item.title || 'Rental Item'}
                         </span>
-                        <span style={{ color: '#64748b' }}>
+                        <span style={{ color: 'var(--text-muted)' }}>
                           {item.price ? `₹${parseFloat(item.price).toLocaleString('en-IN')}` : 'Included'}
                         </span>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div style={{ color: '#64748b', fontSize: '0.85rem' }}>Standard event rental package.</div>
+                  <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Standard event rental package.</div>
                 )}
               </div>
 

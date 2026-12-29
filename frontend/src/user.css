@@ -531,8 +531,9 @@
 }
 
 .user-modal {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
   border-radius: 20px;
   width: 100%;
   max-width: 620px;
